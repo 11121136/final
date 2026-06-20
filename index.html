@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>響應式網頁設計佈局 - 專屬指揮中心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" id="main-logo">System.Init</div>
+        <ul class="nav-link">
+            <li><a href="https://www.nvidia.com/zh-tw/" target="_blank">NVIDIA</a></li>
+            <li><a href="#">系統狀態</a></li>
+            <li><a href="#">核心模組</a></li>
+            <li><a href="#">開發日誌</a></li>
+            <li><a href="#" class="btn-chat">連線支援</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title">我的宇宙，由<span class="highlight">指揮官</span>掌控</h1>
+            <p>這是我的專屬任務控制中心。整合了響應式網頁設計與 AI 智慧時間解析引擎，協助我高效管理日常排程與緊急任務。</p>
+
+            <div class="chat-box">
+                <input type="text" id="user-input" placeholder="輸入指令：幫我記 明天晚上 8點 買鍵盤...">
+                <button id="send-btn" class="btn-primary">發送指令</button>
+            </div>
+            
+            <p class="feature-hint" style="font-size: 0.85rem; color: #0284c7; margin: -5px 0 15px 0; font-weight: 500;">
+                💡 系統提示：除了新增任務，可輸入「預設」、「深色」、「電競」來切換操作介面。
+            </p>
+            
+            <p id="ai-response">系統 AI: 等待接收指令...</p>
+
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="changeColor()">切換強調色</button>
+                <button class="btn-secondary">檢視日誌</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&q=80&w=800" alt="Tech Setup Image">
+        </div>
+    </header>
+
+    <section class="todo-section">
+        <div class="todo-container">
+            <div class="todo-header">
+                <h2>⚡ 任務控制台</h2>
+                <div class="todo-stats" id="todo-stats">共 0 項 | 已完成 0 項</div>
+            </div>
+            
+            <div class="todo-input-group">
+                <input type="text" id="todo-input" placeholder="手動輸入任務座標...">
+                <input type="datetime-local" id="todo-time">
+                <button id="todo-add-btn" class="btn-todo-add" onclick="addTodoFromUI()">新增排程</button>
+            </div>
+
+            <ul id="todo-list" class="todo-list">
+                </ul>
+        </div>
+    </section>
+
+    <script src="./java.js"></script>
+</body>
+</html>

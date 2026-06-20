@@ -1,0 +1,432 @@
+/* 全局基礎重設 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.6;
+    background-color: #f1f5f9; /* 淺藍灰 */
+    color: #1e293b; /* 深灰藍 */
+    transition: background-color 0.5s, color 0.5s;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background-color: #ffffff; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.5s;
+    box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0ea5e9; 
+    letter-spacing: 1px;
+    transition: color 0.5s;
+}
+
+.nav-link {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-link a:hover {
+    color: #0ea5e9;
+}
+
+.btn-chat {
+    background-color: #0ea5e9;
+    color: #ffffff !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+.highlight {
+    color: #0284c7;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 6px; /* 改為較方正俐落的圓角 */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: #0ea5e9;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+}
+
+.btn-secondary {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    font-weight: 600;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+}
+
+.chat-box {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    width: 100%;
+    max-width: 500px;
+}
+
+#user-input {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+#user-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+#ai-response {
+    font-size: 1.05rem;
+    color: #0369a1;
+    font-weight: bold;
+    min-width: 1.6rem;
+    margin-bottom: 15px;
+}
+
+/* 任務控制台 (待辦清單) */
+.todo-section {
+    padding: 40px 10%;
+    background-color: #f8fafc;
+    transition: background-color 0.5s;
+}
+
+.todo-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    transition: all 0.5s;
+}
+
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 12px;
+}
+
+.todo-header h2 {
+    font-size: 1.4rem;
+    color: #0f172a;
+}
+
+.todo-stats {
+    font-size: 0.85rem;
+    color: #0f172a;
+    background-color: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+}
+
+.todo-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.todo-input-group input[type="text"], .todo-input-group input[type="datetime-local"] {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    outline: none;
+}
+
+.todo-input-group input:focus {
+    border-color: #0ea5e9;
+}
+
+.btn-todo-add {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.todo-item:hover {
+    border-color: #0ea5e9;
+    transform: translateX(4px);
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.05);
+}
+
+.todo-item-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-text {
+    font-size: 1rem;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.completed .todo-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.completed {
+    opacity: 0.6;
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.urgent {
+    border-left: 5px solid #ef4444; /* 紅色警告 */
+}
+
+.urgent-tag {
+    background-color: #ef4444;
+    color: white;
+    font-size: 0.7rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.todo-time-display {
+    font-size: 0.8rem;
+    color: #64748b;
+    background-color: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   🌑 專業深色模式 (.theme-dark)
+   ========================================================================== */
+body.theme-dark {
+    background-color: #0b1120;
+    color: #f8fafc;
+}
+body.theme-dark .navbar {
+    background-color: #1e293b;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+body.theme-dark .logo, body.theme-dark .todo-header h2 {
+    color: #f8fafc;
+}
+body.theme-dark .highlight {
+    color: #38bdf8;
+}
+body.theme-dark .nav-link a {
+    color: #cbd5e1;
+}
+body.theme-dark .nav-link a:hover {
+    color: #38bdf8;
+}
+body.theme-dark .btn-chat {
+    background-color: #38bdf8;
+    color: #0f172a !important;
+}
+body.theme-dark .hero-content h1 {
+    color: #f8fafc;
+}
+body.theme-dark .hero-content p {
+    color: #94a3b8;
+}
+body.theme-dark .btn-primary {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+body.theme-dark .btn-secondary {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+}
+body.theme-dark #user-input, body.theme-dark .todo-input-group input {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+body.theme-dark #ai-response {
+    color: #38bdf8;
+}
+body.theme-dark .todo-section {
+    background-color: #0b1120;
+}
+body.theme-dark .todo-container {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+body.theme-dark .todo-header {
+    border-bottom: 2px solid #334155;
+}
+body.theme-dark .todo-stats {
+    color: #cbd5e1;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+}
+body.theme-dark .btn-todo-add {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+body.theme-dark .todo-item {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+}
+body.theme-dark .todo-item:hover {
+    border-color: #38bdf8;
+}
+body.theme-dark .todo-text {
+    color: #f8fafc;
+}
+body.theme-dark .todo-time-display {
+    background-color: #1e293b;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   🎮 電競超頻模式 (.theme-esports) - 紫黑與霓虹青色
+   ========================================================================== */
+body.theme-esports { background-color: #09090b; color: #e879f9; }
+body.theme-esports .navbar { background-color: #18181b; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.2); }
+body.theme-esports .logo, body.theme-esports .todo-header h2 { color: #c084fc; text-shadow: 0 0 8px #a855f7; }
+body.theme-esports .highlight { color: #22d3ee; text-shadow: 0 0 10px #06b6d4; }
+body.theme-esports .nav-link a { color: #a1a1aa; }
+body.theme-esports .nav-link a:hover { color: #22d3ee; }
+body.theme-esports .hero-content h1, body.theme-esports .hero-content p { color: #e4e4e7; }
+body.theme-esports .btn-primary, body.theme-esports .btn-chat, body.theme-esports .btn-todo-add { background-color: #a855f7; color: white; box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); border: none; }
+body.theme-esports .btn-secondary { background-color: transparent; border: 1px solid #a855f7; color: #c084fc; }
+body.theme-esports .todo-section { background-color: #09090b; }
+body.theme-esports .todo-container { background-color: #18181b; border: 1px solid #3f3f46; box-shadow: 0 0 20px rgba(168, 85, 247, 0.1); }
+body.theme-esports .todo-item { background-color: #09090b; border-color: #3f3f46; }
+body.theme-esports .todo-item:hover { border-color: #22d3ee; box-shadow: 0 0 8px rgba(34, 211, 238, 0.3); }
+body.theme-esports .todo-text { color: #e4e4e7; }
+body.theme-esports #user-input, body.theme-esports .todo-input-group input { background-color: #000; border: 1px solid #3f3f46; color: #22d3ee; }
+body.theme-esports #user-input:focus { border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); }
+body.theme-esports .todo-stats { background-color: #000; border-color: #3f3f46; color: #c084fc; }
+body.theme-esports #ai-response { color: #22d3ee; }
+body.theme-esports .todo-time-display { background-color: #27272a; color: #a1a1aa; }
+
+/* 響應式 */
+@media (max-width: 800px) {
+    .navbar { padding: 15px 5%; }
+    .nav-link { display: none; }
+    .hero { flex-direction: column; text-align: center; padding: 40px 5%; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-buttons, .chat-box { justify-content: center; }
+    .hero-image { margin-top: 30px; }
+    .todo-section { padding: 20px 5%; }
+}
